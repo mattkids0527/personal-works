@@ -38,26 +38,20 @@
 - 每一份 milestone 依照每一項 Task 依序進行，每執行完一步，詢問使用者是否進行下一步 Task。
 - handoff 記錄這次改動的進度交接，下次開始 session 時參考。
 
-### 程式碼風格（模組化）
+### 程式碼風格（靜態作品集）
 
-後端與前端都以「模組」為單位組織程式，一個模組負責一塊功能，自己帶齊需要的東西。
-
-**後端（Laravel）**
-
-- 每個模組是一個 package，放在 `backend/packages/finance/<module>/`，namespace 為 `Finance\<Module>\`，用 composer path repository 載入。
-- 每個模組自己帶：`composer.json`、`src/<Module>ServiceProvider.php`、Model、Repository（介面＋實作，在 ServiceProvider 綁定）、Controller、FormRequest、Resource、`routes/api.php`、`database/migrations/`、`database/seeders/`，需要時加 Console command、config。
-- ServiceProvider 負責註冊路由、migration、command、Repository 綁定；`backend/app/` 只留框架必要的部分，不放業務邏輯。
-- 資料存取一律經過 Repository；跨模組只呼叫對方的 Repository 介面或公開 service，不直接查對方的資料表。
-- 模組之間的依賴寫在模組的 `composer.json`，不可循環依賴。
-- 測試放專案根目錄 `tests/backend/<Module>/`。
+本專案是展示個人作品的靜態網站。作品介紹、圖片與專案連結隨網站一起發布，可部署到靜態網站主機，目前無需自建後端、API 或資料庫。
 
 **前端（Vue）**
 
-- 每個模組放在 `frontend/src/modules/<module>/`，自己帶：`index.ts`（對外公開的入口，含路由）、`pages/`、`components/`、`api.ts`，需要時加 `composables/`、`types.ts`。
-- 計算公式的模組另外有 `engine/`：純 TypeScript，不引用 Vue 或畫面相關程式，可以單獨測試、放進 Web Worker 執行。
-- 跨模組只能 import 對方的 `index.ts`，不直接 import 對方內部檔案。
-- 共用的東西放 `frontend/src/shared/`（API client、共用元件、金額工具等）；`frontend/src/app/` 放進入點、版面與路由組裝。
-- 測試放專案根目錄 `tests/frontend/<module>/`。
+- 使用 Vue 3 開發，透過 Vite 建置成可部署到靜態主機的檔案。
+- 正式網站使用 Vue 單檔元件（`.vue`）。作品內容放在專案內，由元件負責呈現，分類篩選等互動在瀏覽器執行。
+
+**前端實作原則**
+
+- 依頁面或區塊組織程式，重複使用的版型與元件依選定技術共用。
+- 使用語意化 HTML，確保手機與桌面版面都可閱讀，連結與互動可用鍵盤操作，有意義的圖片加上替代文字。
+- 最終產物需能由靜態主機提供。基本作品內容應可直接閱讀，JavaScript 用於有需求的互動。
 - 若有明確的 Bug 需要修正，把查到的問題依 高／中／低 風險分級，記錄成一份 md 檔放在 `vibe-coding/fixs/`，並在 `vibe-coding/fixs/index.md` 記錄修復狀態（記錄方式見下方「BUG 修復紀錄」）。
 
 ### 測試情境紀錄（`vibe-coding/tests/`）
