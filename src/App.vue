@@ -16,7 +16,6 @@ function viewProject(event, project) {
 
 <template>
   <header class="site-header shell" id="top">
-    <a class="wordmark" href="#top" lang="en">{{ profile.name }}<span aria-hidden="true">.</span></a>
     <nav aria-label="主要導覽">
       <a href="#about">關於我</a>
       <a href="#works">作品集</a>

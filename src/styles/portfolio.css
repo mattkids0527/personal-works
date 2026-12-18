@@ -32,23 +32,29 @@ a:focus-visible, summary:focus-visible {
   min-height: 5rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 1rem;
   border-bottom: 1px solid var(--line);
 }
 
-.wordmark {
-  font: bold 1.55rem/1 var(--serif);
-  letter-spacing: -.045em;
-  white-space: nowrap;
-}
-
-.wordmark span, .intro i { color: var(--accent); }
-.intro i { font-style: normal; }
+.intro i { color: var(--accent); font-style: normal; }
 
 nav { display: flex; flex-wrap: wrap; gap: .4rem clamp(1rem, 3vw, 2rem); }
 nav a { padding-block: .6rem; color: var(--muted); font-size: .875rem; font-weight: 600; }
 nav a:hover { color: var(--accent); }
+
+img { -webkit-touch-callout: none; user-select: none; }
+nav a { position: relative; }
+nav a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 .38rem;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+nav a:is(:hover, :focus-visible)::after { transform: scaleX(1); }
 
 .hero {
   display: grid;
@@ -414,6 +420,22 @@ html:has(.gallery[open]) { overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .intro > *, .portrait-demo {
+    animation: arrive .65s cubic-bezier(.2,.7,.2,1) backwards;
+  }
+  .intro-copy { animation-delay: .09s; }
+  .intro .work-link { animation-delay: .18s; }
+  .portrait-demo { animation-delay: .12s; }
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(14px); }
+  }
+
+  nav a::after, .intro .work-link span, .project-cover {
+    transition: transform .25s ease-out;
+  }
+  .intro .work-link:is(:hover, :focus-visible) span { transform: translateY(3px); }
+  .project summary:is(:hover, :focus-visible) .project-cover { transform: translateY(-4px); }
+
   html { scroll-behavior: smooth; }
   .work-link, .project-icon, .gallery-button, .gallery-thumbnails button {
     transition: color .18s, background-color .18s, border-color .18s, box-shadow .18s;
